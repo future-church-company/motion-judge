@@ -48,8 +48,8 @@ cyan, and what agrees is grey (so a changed colour is murky there). On the right
 On a Mac with Apple silicon:
 
 ```sh
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/motion-judge-macos-arm64.tar.gz
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/motion-judge-macos-arm64.tar.gz
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
 grep macos-arm64 SHA256SUMS.txt | shasum -a 256 -c -
 tar xzf motion-judge-macos-arm64.tar.gz motion-judge
 ```
@@ -57,8 +57,8 @@ tar xzf motion-judge-macos-arm64.tar.gz motion-judge
 On Linux x86-64:
 
 ```sh
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/motion-judge-linux-x86_64.tar.gz
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/motion-judge-linux-x86_64.tar.gz
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
 grep linux-x86_64 SHA256SUMS.txt | sha256sum -c -
 tar xzf motion-judge-linux-x86_64.tar.gz motion-judge
 ```
@@ -281,15 +281,18 @@ package and makes `out/motion-judge`.
 
 ## Tests
 
+**Run `./test.sh` before you merge.** It runs all of these. What could differ between Linux and macOS, run on both.
+
 - `motion-judge --selftest` plants each fault except `late` in a drawn page, checks that it is found, and that a smooth scroll and
   a good drag are not flagged. It repeats the faults with every fifth picture missing, as a busy recorder leaves them.
 - `motion-judge --selftest expected` also judges the clips as video files and compares with [expected/](expected), the findings of the
-  Python and OpenCV version this one replaced: the same kind of finding, in the same band, within one frame. CI runs it on Linux
-  for every change, and on macOS only for a release or when somebody starts it by hand (Actions, CI, Run workflow). So a green check on a
-  pull request says nothing about macOS: start it there before merging what could differ.
+  Python and OpenCV version this one replaced: the same kind of finding, in the same band, within one frame.
 - `blood test` changes drawn pages by a known amount and checks that `compare` says exactly that, and nothing of a pair that is the same.
 - `tests/compare.sh` runs `compare` on the two example pages, and `record` against a stand-in for agent-device: we have not yet run this
   version of `record` on a simulator.
+
+A release is made by [release.sh](release.sh), on machines of our own: it tests and builds on both systems, and publishes the two
+programs with their checksums.
 
 ## What it can't tell
 
