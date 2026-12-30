@@ -48,8 +48,8 @@ cyan, and what agrees is grey (so a changed colour is murky there). On the right
 On a Mac with Apple silicon:
 
 ```sh
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/motion-judge-macos-arm64.tar.gz
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/motion-judge-macos-arm64.tar.gz
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
 grep macos-arm64 SHA256SUMS.txt | shasum -a 256 -c -
 tar xzf motion-judge-macos-arm64.tar.gz motion-judge
 ```
@@ -57,8 +57,8 @@ tar xzf motion-judge-macos-arm64.tar.gz motion-judge
 On Linux x86-64:
 
 ```sh
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/motion-judge-linux-x86_64.tar.gz
-curl -fsSLO https://github.com/andcross-studio/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/motion-judge-linux-x86_64.tar.gz
+curl -fsSLO https://github.com/future-church-company/motion-judge/releases/download/v2.2.0/SHA256SUMS.txt
 grep linux-x86_64 SHA256SUMS.txt | sha256sum -c -
 tar xzf motion-judge-linux-x86_64.tar.gz motion-judge
 ```
