@@ -8,3 +8,4 @@ out/
 *.motion.json
 *.motion.png
 *.finger.png
+dist/

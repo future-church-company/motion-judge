@@ -281,15 +281,18 @@ package and makes `out/motion-judge`.
 
 ## Tests
 
+**Run `./test.sh` before you merge.** It runs all of these. What could differ between Linux and macOS, run on both.
+
 - `motion-judge --selftest` plants each fault except `late` in a drawn page, checks that it is found, and that a smooth scroll and
   a good drag are not flagged. It repeats the faults with every fifth picture missing, as a busy recorder leaves them.
 - `motion-judge --selftest expected` also judges the clips as video files and compares with [expected/](expected), the findings of the
-  Python and OpenCV version this one replaced: the same kind of finding, in the same band, within one frame. CI runs it on Linux
-  for every change, and on macOS only for a release or when somebody starts it by hand (Actions, CI, Run workflow). So a green check on a
-  pull request says nothing about macOS: start it there before merging what could differ.
+  Python and OpenCV version this one replaced: the same kind of finding, in the same band, within one frame.
 - `blood test` changes drawn pages by a known amount and checks that `compare` says exactly that, and nothing of a pair that is the same.
 - `tests/compare.sh` runs `compare` on the two example pages, and `record` against a stand-in for agent-device: we have not yet run this
   version of `record` on a simulator.
+
+A release is made by [release.sh](release.sh), on machines of our own: it tests and builds on both systems, and publishes the two
+programs with their checksums.
 
 ## What it can't tell
 
